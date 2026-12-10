@@ -32,5 +32,7 @@
   "advancements.starved_steal.descr": "Steal the item from a Starved's mouth",
   "subtitles.enemyexp.starved.chomp": "Starved chomps",
   "entity.enemyexp.direwolf": "Direwolf",
-  "item.enemyexp.direwolf_spawn_egg": "Direwolf Spawn Egg"
+  "item.enemyexp.direwolf_spawn_egg": "Direwolf Spawn Egg",
+  "entity.enemyexp.tarantula": "Tarantula",
+  "item.enemyexp.tarantula_spawn_egg": "Tarantula Spawn Egg"
 }

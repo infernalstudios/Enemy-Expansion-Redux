@@ -33,6 +33,7 @@ public final class EEntities {
     public static final DeferredObject<EntityType<GoblinThiefEntity>> GOBLIN_THIEF = entity(GoblinThiefEntity::new, "goblin_thief", MobCategory.MONSTER, 0.6F, 1.4F);
     public static final DeferredObject<EntityType<StarvedEntity>> STARVED = entity(StarvedEntity::new, "starved", MobCategory.MONSTER, 2.2F, 0.95F);
     public static final DeferredObject<EntityType<DirewolfEntity>> DIREWOLF = entity(DirewolfEntity::new, "direwolf", MobCategory.MONSTER, 0.95F, 0.8F);
+    public static final DeferredObject<EntityType<TarantulaEntity>> TARANTULA = entity(TarantulaEntity::new, "tarantula", MobCategory.MONSTER, 1.5F, 1.1F);
 
     private EEntities() {
     }
@@ -55,6 +56,7 @@ public final class EEntities {
         registerMobSpawn(EEntities.GOBLIN_THIEF.get());
         registerMobSpawn(EEntities.STARVED.get(), EEntities::checkSurfaceHostileRules);
         registerMobSpawn(EEntities.DIREWOLF.get(), EEntities::checkSurfaceHostileRules);
+        registerMobSpawn(EEntities.TARANTULA.get());
     }
 
     public static void registerMobSpawn(EntityType<?> type) {
@@ -88,6 +90,7 @@ public final class EEntities {
         consumer.accept(GOBLIN_THIEF.get(), GoblinThiefEntity.createAttributes().build());
         consumer.accept(STARVED.get(), StarvedEntity.createAttributes().build());
         consumer.accept(DIREWOLF.get(), DirewolfEntity.createAttributes().build());
+        consumer.accept(TARANTULA.get(), TarantulaEntity.createAttributes().build());
     }
 
     public static Map<String, DeferredObject<EntityType<? extends Entity>>> getEntityTypes() {

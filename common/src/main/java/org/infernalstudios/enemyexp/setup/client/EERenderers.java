@@ -42,6 +42,7 @@ public final class EERenderers {
         registerEntityRender(EEntities.GOBLIN_THIEF, GoblinThiefRenderer::new);
         registerEntityRender(EEntities.STARVED, StarvedRenderer::new);
         registerEntityRender(EEntities.DIREWOLF, DirewolfRenderer::new);
+        registerEntityRender(EEntities.TARANTULA, TarantulaRenderer::new);
     }
 
     public static Map<DeferredObject<EntityType<? extends Entity>>, EntityRendererProvider<?>> getRenderers() {

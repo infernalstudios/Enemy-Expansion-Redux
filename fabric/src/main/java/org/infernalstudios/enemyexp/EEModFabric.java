@@ -73,5 +73,8 @@ public class EEModFabric implements ModInitializer {
 
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.PLAINS),
                 MobCategory.MONSTER, EEntities.DIREWOLF.get(), 100, 2, 4);
+
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DRIPSTONE_CAVES),
+                MobCategory.MONSTER, EEntities.TARANTULA.get(), 100, 1, 1);
     }
 }
