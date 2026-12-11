@@ -34,5 +34,9 @@
   "entity.enemyexp.direwolf": "Direwolf",
   "item.enemyexp.direwolf_spawn_egg": "Direwolf Spawn Egg",
   "entity.enemyexp.tarantula": "Tarantula",
-  "item.enemyexp.tarantula_spawn_egg": "Tarantula Spawn Egg"
+  "item.enemyexp.tarantula_spawn_egg": "Tarantula Spawn Egg",
+  "entity.enemyexp.wasp": "Wasp",
+  "item.enemyexp.wasp_spawn_egg": "Wasp Spawn Egg",
+  "item.enemyexp.wasp_thorax": "Wasp Thorax",
+  "effect.enemyexp.swift_flight": "Swift Flight"
 }

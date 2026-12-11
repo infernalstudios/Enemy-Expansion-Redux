@@ -52,6 +52,11 @@ public class EEntityLootTables extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(-1.0F, 1.0F)))
                                 .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))))
                         .when(LootItemKilledByPlayerCondition.killedByPlayer())));
+        this.add(EEntities.WASP.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(EEItems.WASP_THORAX.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))
+                        .when(LootItemKilledByPlayerCondition.killedByPlayer())));
     }
 
     @Override

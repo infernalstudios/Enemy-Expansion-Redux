@@ -39,6 +39,7 @@ public class EEModFabric implements ModInitializer {
         ItemGroupEvents.MODIFY_ENTRIES_ALL.register((itemGroup, entries) -> {
             if (itemGroup == BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.COMBAT)) {
                 EECreativeTabs.getEquipment().forEach(item -> entries.accept(item.get()));
+                EECreativeTabs.getProjectiles().forEach(item -> entries.accept(item.get()));
             }
         });
 
@@ -76,5 +77,16 @@ public class EEModFabric implements ModInitializer {
 
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DRIPSTONE_CAVES),
                 MobCategory.MONSTER, EEntities.TARANTULA.get(), 100, 1, 1);
+
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(
+                        Biomes.BIRCH_FOREST,
+                        Biomes.PLAINS,
+                        Biomes.DARK_FOREST,
+                        Biomes.FLOWER_FOREST,
+                        Biomes.FOREST,
+                        Biomes.OLD_GROWTH_BIRCH_FOREST,
+                        Biomes.WINDSWEPT_FOREST
+                ),
+                MobCategory.MONSTER, EEntities.WASP.get(), 100, 1, 4);
     }
 }

@@ -6,11 +6,14 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import org.infernalstudios.enemyexp.core.DungeonMobs;
 import org.infernalstudios.enemyexp.core.platform.services.IPlatformHelper;
 
 import java.util.function.Consumer;
@@ -57,5 +60,15 @@ public class FabricPlatformHelper implements IPlatformHelper {
                 return provider.createMenu(id, inventory, player);
             }
         });
+    }
+
+    @Override
+    public void addDungeonMob(EntityType<?> type, int weight) {
+        DungeonMobs.add(type, weight);
+    }
+
+    @Override
+    public EntityType<?> getRandomDungeonMob(RandomSource random) {
+        return DungeonMobs.getRandom(random);
     }
 }

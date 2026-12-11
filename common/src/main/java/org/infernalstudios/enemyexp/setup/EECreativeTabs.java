@@ -11,6 +11,7 @@ public final class EECreativeTabs {
 
     private static final Set<DeferredObject<? extends Item>> SPAWN_EGGS = new HashSet<>();
     private static final Set<DeferredObject<? extends Item>> EQUIPMENT = new HashSet<>();
+    private static final Set<DeferredObject<? extends Item>> PROJECTILES = new HashSet<>();
 
     private EECreativeTabs() {
     }
@@ -27,6 +28,10 @@ public final class EECreativeTabs {
         EQUIPMENT.add(item);
     }
 
+    public static void addProjectile(DeferredObject<? extends Item> item) {
+        PROJECTILES.add(item);
+    }
+
     public static Set<DeferredObject<? extends Item>> getGeneralItems() {
         return GENERAL_ITEMS;
     }
@@ -37,5 +42,9 @@ public final class EECreativeTabs {
 
     public static Set<DeferredObject<? extends Item>> getEquipment() {
         return EQUIPMENT;
+    }
+
+    public static Set<DeferredObject<? extends Item>> getProjectiles() {
+        return PROJECTILES;
     }
 }

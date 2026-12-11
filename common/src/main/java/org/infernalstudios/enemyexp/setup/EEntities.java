@@ -14,6 +14,7 @@ import org.infernalstudios.enemyexp.content.entity.*;
 import org.infernalstudios.enemyexp.core.DeferredObject;
 import org.infernalstudios.enemyexp.core.RegisterFunction;
 import org.infernalstudios.enemyexp.core.mixin.SpawnPlacementsAccessor;
+import org.infernalstudios.enemyexp.core.platform.Services;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,6 +22,7 @@ import java.util.function.BiConsumer;
 
 public final class EEntities {
     static Map<String, DeferredObject<EntityType<? extends Entity>>> entityTypes = new HashMap<>();
+    static Map<String, DeferredObject<EntityType<? extends Entity>>> projectileTypes = new HashMap<>();
 
     public static final DeferredObject<EntityType<SprinterEntity>> SPRINTER = entity(SprinterEntity::new, "sprinter", MobCategory.MONSTER, 0.6F, 2.4F);
     public static final DeferredObject<EntityType<HaulEntity>> HAUL = entity(HaulEntity::new, "haul", MobCategory.MONSTER, 0.6F, 2.3F);
@@ -34,6 +36,8 @@ public final class EEntities {
     public static final DeferredObject<EntityType<StarvedEntity>> STARVED = entity(StarvedEntity::new, "starved", MobCategory.MONSTER, 2.2F, 0.95F);
     public static final DeferredObject<EntityType<DirewolfEntity>> DIREWOLF = entity(DirewolfEntity::new, "direwolf", MobCategory.MONSTER, 0.95F, 0.8F);
     public static final DeferredObject<EntityType<TarantulaEntity>> TARANTULA = entity(TarantulaEntity::new, "tarantula", MobCategory.MONSTER, 1.5F, 1.1F);
+    public static final DeferredObject<EntityType<WaspEntity>> WASP = entity(WaspEntity::new, "wasp", MobCategory.MONSTER, 0.45F, 1.6F);
+    public static final DeferredObject<EntityType<WaspThoraxProjectile>> WASP_THORAX_PROJECTILE = projectile("wasp_thorax_projectile", EntityType.Builder.<WaspThoraxProjectile>of(WaspThoraxProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).updateInterval(1));
 
     private EEntities() {
     }
@@ -41,6 +45,7 @@ public final class EEntities {
     // Registers
     public static void register(RegisterFunction<EntityType<?>> function) {
         entityTypes.forEach(((id, entityType) -> function.register(BuiltInRegistries.ENTITY_TYPE, EEMod.location(id), entityType.get())));
+        projectileTypes.forEach(((id, entityType) -> function.register(BuiltInRegistries.ENTITY_TYPE, EEMod.location(id), entityType.get())));
         EEntities.registerSpawns();
     }
 
@@ -57,6 +62,9 @@ public final class EEntities {
         registerMobSpawn(EEntities.STARVED.get(), EEntities::checkSurfaceHostileRules);
         registerMobSpawn(EEntities.DIREWOLF.get(), EEntities::checkSurfaceHostileRules);
         registerMobSpawn(EEntities.TARANTULA.get());
+        registerMobSpawn(EEntities.WASP.get(), EEntities::checkSurfaceHostileRules);
+
+        Services.PLATFORM.addDungeonMob(EEntities.WASP.get(), 180);
     }
 
     public static void registerMobSpawn(EntityType<?> type) {
@@ -91,6 +99,7 @@ public final class EEntities {
         consumer.accept(STARVED.get(), StarvedEntity.createAttributes().build());
         consumer.accept(DIREWOLF.get(), DirewolfEntity.createAttributes().build());
         consumer.accept(TARANTULA.get(), TarantulaEntity.createAttributes().build());
+        consumer.accept(WASP.get(), WaspEntity.createAttributes().build());
     }
 
     public static Map<String, DeferredObject<EntityType<? extends Entity>>> getEntityTypes() {
@@ -105,6 +114,13 @@ public final class EEntities {
     static <T extends Entity> DeferredObject<EntityType<T>> entity(String name, EntityType.Builder<T> builder) {
         DeferredObject<EntityType<T>> ret = new DeferredObject<>(() -> builder.build(EEMod.location(name).toString()));
         entityTypes.put(name, (DeferredObject<EntityType<? extends Entity>>) (Object) ret);
+        return ret;
+    }
+
+    @SuppressWarnings("unchecked")
+    static <T extends Entity> DeferredObject<EntityType<T>> projectile(String name, EntityType.Builder<T> builder) {
+        DeferredObject<EntityType<T>> ret = new DeferredObject<>(() -> builder.build(EEMod.location(name).toString()));
+        projectileTypes.put(name, (DeferredObject<EntityType<? extends Entity>>) (Object) ret);
         return ret;
     }
 

@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import org.infernalstudios.enemyexp.client.entity.model.armor.HeadBiterArmorModel;
@@ -43,6 +44,8 @@ public final class EERenderers {
         registerEntityRender(EEntities.STARVED, StarvedRenderer::new);
         registerEntityRender(EEntities.DIREWOLF, DirewolfRenderer::new);
         registerEntityRender(EEntities.TARANTULA, TarantulaRenderer::new);
+        registerEntityRender(EEntities.WASP, WaspRenderer::new);
+        registerEntityRender(EEntities.WASP_THORAX_PROJECTILE, ThrownItemRenderer::new);
     }
 
     public static Map<DeferredObject<EntityType<? extends Entity>>, EntityRendererProvider<?>> getRenderers() {

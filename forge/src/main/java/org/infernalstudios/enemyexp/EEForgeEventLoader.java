@@ -55,6 +55,7 @@ public class EEForgeEventLoader {
 
             if (event.getTabKey() == CreativeModeTabs.COMBAT) {
                 EECreativeTabs.getEquipment().forEach(item -> event.accept(item.get()));
+                EECreativeTabs.getProjectiles().forEach(item -> event.accept(item.get()));
             }
         }
     }

@@ -5,6 +5,7 @@ import net.minecraft.world.effect.MobEffect;
 import org.infernalstudios.enemyexp.EEMod;
 import org.infernalstudios.enemyexp.content.effect.BittenEffect;
 import org.infernalstudios.enemyexp.content.effect.BloodBoostEffect;
+import org.infernalstudios.enemyexp.content.effect.SwiftFlightEffect;
 import org.infernalstudios.enemyexp.core.DeferredObject;
 import org.infernalstudios.enemyexp.core.RegisterFunction;
 
@@ -17,6 +18,7 @@ public final class EEMobEffects {
 
     public static final DeferredObject<MobEffect> BLOOD_BOOST = effect("blood_boost", BloodBoostEffect::new);
     public static final DeferredObject<MobEffect> BITTEN = effect("bitten", BittenEffect::new);
+    public static final DeferredObject<MobEffect> SWIFT_FLIGHT = effect("swift_flight", SwiftFlightEffect::new);
 
     private EEMobEffects() {
     }

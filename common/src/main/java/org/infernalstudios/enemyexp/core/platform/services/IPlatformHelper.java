@@ -2,7 +2,9 @@ package org.infernalstudios.enemyexp.core.platform.services;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -63,6 +65,16 @@ public interface IPlatformHelper {
      * @param extraDataWriter  Writes the extra data the menu needs into the buffer.
      */
     void openMenu(ServerPlayer player, MenuProvider provider, Consumer<FriendlyByteBuf> extraDataWriter);
+
+    /**
+     * Adds a mob to the pool used by vanilla monster rooms (dungeons).
+     */
+    void addDungeonMob(EntityType<?> type, int weight);
+
+    /**
+     * Chooses the mob placed in a newly generated monster room spawner.
+     */
+    EntityType<?> getRandomDungeonMob(RandomSource random);
 
     /**
      * Creates an {@link AbstractContainerMenu} from the container id, the player

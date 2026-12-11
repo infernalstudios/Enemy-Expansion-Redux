@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:birch_forest",
+    "minecraft:plains",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:windswept_forest"
+  ],
+  "spawners": {
+    "type": "enemyexp:wasp",
+    "weight": 100,
+    "minCount": 1,
+    "maxCount": 4
+  }
+}

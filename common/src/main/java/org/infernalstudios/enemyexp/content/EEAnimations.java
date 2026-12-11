@@ -70,6 +70,11 @@ public final class EEAnimations {
     public static final RawAnimation DIREWOLF_RUN = RawAnimation.begin().thenLoop("run");
     public static final RawAnimation DIREWOLF_LEAP = RawAnimation.begin().then("leap", Animation.LoopType.PLAY_ONCE);
 
+    // Wasp
+    public static final RawAnimation WASP_IDLE = RawAnimation.begin().thenLoop("idle");
+    public static final RawAnimation WASP_FLYING = RawAnimation.begin().thenLoop("flying");
+    public static final RawAnimation WASP_SPRINT = RawAnimation.begin().thenLoop("sprint");
+
     private EEAnimations() {
     }
 }
