@@ -57,6 +57,7 @@ public class EEntityLootTables extends EntityLootSubProvider {
                         .add(LootItem.lootTableItem(EEItems.WASP_THORAX.get())
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))
                         .when(LootItemKilledByPlayerCondition.killedByPlayer())));
+        this.add(EEntities.DRONE.get(), LootTable.lootTable());
     }
 
     @Override

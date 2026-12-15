@@ -35,6 +35,7 @@ public final class EEItems {
     public static final DeferredObject<Item> DIREWOLF_SPAWN_EGG = spawnEgg("direwolf_spawn_egg", EEntities.DIREWOLF.get(), 0x6E686B, 0x4B4545);
     public static final DeferredObject<Item> TARANTULA_SPAWN_EGG = spawnEgg("tarantula_spawn_egg", EEntities.TARANTULA.get(), 0x7E5630, 0x8F7C6E);
     public static final DeferredObject<Item> WASP_SPAWN_EGG = spawnEgg("wasp_spawn_egg", EEntities.WASP.get(), 0xEDC343, 0xF35241);
+    public static final DeferredObject<Item> DRONE_SPAWN_EGG = spawnEgg("drone_spawn_egg", EEntities.DRONE.get(), 0xB66C47, 0xF35241);
     public static final DeferredObject<Item> WASP_THORAX = projectile("wasp_thorax", () -> new WaspThoraxItem(new Item.Properties()));
     public static final DeferredObject<Item> VAMPEAR = item("vampear", () -> new VampearItem(new Item.Properties()), true, true);
     public static final DeferredObject<Item> MEATHEAD = armor("meathead", MeatheadArmor::new);

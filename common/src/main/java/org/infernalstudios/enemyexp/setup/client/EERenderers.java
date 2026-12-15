@@ -45,6 +45,7 @@ public final class EERenderers {
         registerEntityRender(EEntities.DIREWOLF, DirewolfRenderer::new);
         registerEntityRender(EEntities.TARANTULA, TarantulaRenderer::new);
         registerEntityRender(EEntities.WASP, WaspRenderer::new);
+        registerEntityRender(EEntities.DRONE, DroneRenderer::new);
         registerEntityRender(EEntities.WASP_THORAX_PROJECTILE, ThrownItemRenderer::new);
     }
 

@@ -37,6 +37,7 @@ public final class EEntities {
     public static final DeferredObject<EntityType<DirewolfEntity>> DIREWOLF = entity(DirewolfEntity::new, "direwolf", MobCategory.MONSTER, 0.95F, 0.8F);
     public static final DeferredObject<EntityType<TarantulaEntity>> TARANTULA = entity(TarantulaEntity::new, "tarantula", MobCategory.MONSTER, 1.5F, 1.1F);
     public static final DeferredObject<EntityType<WaspEntity>> WASP = entity(WaspEntity::new, "wasp", MobCategory.MONSTER, 0.45F, 1.6F);
+    public static final DeferredObject<EntityType<DroneEntity>> DRONE = entity(DroneEntity::new, "drone", MobCategory.CREATURE, 0.45F, 1.6F);
     public static final DeferredObject<EntityType<WaspThoraxProjectile>> WASP_THORAX_PROJECTILE = projectile("wasp_thorax_projectile", EntityType.Builder.<WaspThoraxProjectile>of(WaspThoraxProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).updateInterval(1));
 
     private EEntities() {
@@ -100,6 +101,7 @@ public final class EEntities {
         consumer.accept(DIREWOLF.get(), DirewolfEntity.createAttributes().build());
         consumer.accept(TARANTULA.get(), TarantulaEntity.createAttributes().build());
         consumer.accept(WASP.get(), WaspEntity.createAttributes().build());
+        consumer.accept(DRONE.get(), DroneEntity.createAttributes().build());
     }
 
     public static Map<String, DeferredObject<EntityType<? extends Entity>>> getEntityTypes() {

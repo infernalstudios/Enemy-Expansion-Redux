@@ -234,7 +234,7 @@ public class WaspEntity extends Monster implements GeoEntity {
             return event.setAndContinue(EEAnimations.WASP_FLYING);
         }
 
-        return event.setAndContinue(EEAnimations.WASP_IDLE);
+        return event.setAndContinue(EEAnimations.IDLE);
     }
 
     @Override

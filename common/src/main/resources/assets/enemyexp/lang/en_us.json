@@ -38,5 +38,7 @@
   "entity.enemyexp.wasp": "Wasp",
   "item.enemyexp.wasp_spawn_egg": "Wasp Spawn Egg",
   "item.enemyexp.wasp_thorax": "Wasp Thorax",
+  "entity.enemyexp.drone": "Drone",
+  "item.enemyexp.drone_spawn_egg": "Drone Spawn Egg",
   "effect.enemyexp.swift_flight": "Swift Flight"
 }
