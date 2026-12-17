@@ -78,6 +78,9 @@ public final class EEAnimations {
     public static final RawAnimation DRONE_SPAWN = RawAnimation.begin().then("spawn", Animation.LoopType.PLAY_ONCE);
     public static final RawAnimation DRONE_ATTACK = RawAnimation.begin().then("attack", Animation.LoopType.PLAY_ONCE);
 
+    // Scorpion
+    public static final RawAnimation SCORPION_ATTACK = RawAnimation.begin().then("attack", Animation.LoopType.PLAY_ONCE);
+
     private EEAnimations() {
     }
 }

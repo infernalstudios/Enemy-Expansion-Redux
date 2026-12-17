@@ -5,12 +5,15 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistry;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.biome.Biomes;
 import org.infernalstudios.enemyexp.setup.EECreativeTabs;
 import org.infernalstudios.enemyexp.setup.EEItems;
@@ -30,6 +33,12 @@ public class EEModFabric implements ModInitializer {
         EEMenus.register(Registry::register);
         EEMobEffects.register(Registry::register);
 
+        FabricBrewingRecipeRegistry.registerPotionRecipe(
+                Potions.AWKWARD,
+                Ingredient.of(EEItems.SCORPION_TAIL.get()),
+                Potions.POISON
+        );
+
         ItemGroupEvents.MODIFY_ENTRIES_ALL.register((itemGroup, entries) -> {
             if (itemGroup == BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.SPAWN_EGGS)) {
                 EECreativeTabs.getSpawnEggs().forEach(item -> entries.accept(item.get()));
@@ -40,6 +49,12 @@ public class EEModFabric implements ModInitializer {
             if (itemGroup == BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.COMBAT)) {
                 EECreativeTabs.getEquipment().forEach(item -> entries.accept(item.get()));
                 EECreativeTabs.getProjectiles().forEach(item -> entries.accept(item.get()));
+            }
+        });
+
+        ItemGroupEvents.MODIFY_ENTRIES_ALL.register((itemGroup, entries) -> {
+            if (itemGroup == BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.FOOD_AND_DRINKS)) {
+                EECreativeTabs.getFoodItems().forEach(item -> entries.accept(item.get()));
             }
         });
 
@@ -71,6 +86,9 @@ public class EEModFabric implements ModInitializer {
 
         BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.DESERT),
                 MobCategory.MONSTER, EEntities.STARVED.get(), 50, 1, 1);
+
+        BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.DESERT),
+                MobCategory.MONSTER, EEntities.SCORPION.get(), 100, 1, 3);
 
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.PLAINS),
                 MobCategory.MONSTER, EEntities.DIREWOLF.get(), 100, 2, 4);

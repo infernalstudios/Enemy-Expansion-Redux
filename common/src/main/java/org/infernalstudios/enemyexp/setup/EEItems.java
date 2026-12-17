@@ -9,6 +9,7 @@ import org.infernalstudios.enemyexp.EEMod;
 import org.infernalstudios.enemyexp.content.item.HeadBiterArmor;
 import org.infernalstudios.enemyexp.content.item.HorseHeadArmor;
 import org.infernalstudios.enemyexp.content.item.MeatheadArmor;
+import org.infernalstudios.enemyexp.content.item.ScorpionTailItem;
 import org.infernalstudios.enemyexp.content.item.VampearItem;
 import org.infernalstudios.enemyexp.content.item.WaspThoraxItem;
 import org.infernalstudios.enemyexp.core.DeferredObject;
@@ -36,7 +37,9 @@ public final class EEItems {
     public static final DeferredObject<Item> TARANTULA_SPAWN_EGG = spawnEgg("tarantula_spawn_egg", EEntities.TARANTULA.get(), 0x7E5630, 0x8F7C6E);
     public static final DeferredObject<Item> WASP_SPAWN_EGG = spawnEgg("wasp_spawn_egg", EEntities.WASP.get(), 0xEDC343, 0xF35241);
     public static final DeferredObject<Item> DRONE_SPAWN_EGG = spawnEgg("drone_spawn_egg", EEntities.DRONE.get(), 0xB66C47, 0xF35241);
+    public static final DeferredObject<Item> SCORPION_SPAWN_EGG = spawnEgg("scorpion_spawn_egg", EEntities.SCORPION.get(), 0x4C3835, 0x8E7A72);
     public static final DeferredObject<Item> WASP_THORAX = projectile("wasp_thorax", () -> new WaspThoraxItem(new Item.Properties()));
+    public static final DeferredObject<Item> SCORPION_TAIL = food("scorpion_tail", () -> new ScorpionTailItem(new Item.Properties()));
     public static final DeferredObject<Item> VAMPEAR = item("vampear", () -> new VampearItem(new Item.Properties()), true, true);
     public static final DeferredObject<Item> MEATHEAD = armor("meathead", MeatheadArmor::new);
     public static final DeferredObject<Item> HORSEHEAD = armor("horsehead", HorseHeadArmor::new);
@@ -75,6 +78,12 @@ public final class EEItems {
     static <T extends Item> DeferredObject<T> projectile(String name, Supplier<T> itemSupplier) {
         var ret = item(name, itemSupplier, true, false);
         EECreativeTabs.addProjectile(ret);
+        return ret;
+    }
+
+    static <T extends Item> DeferredObject<T> food(String name, Supplier<T> itemSupplier) {
+        var ret = item(name, itemSupplier, true, false);
+        EECreativeTabs.addFood(ret);
         return ret;
     }
 

@@ -58,6 +58,11 @@ public class EEntityLootTables extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))
                         .when(LootItemKilledByPlayerCondition.killedByPlayer())));
         this.add(EEntities.DRONE.get(), LootTable.lootTable());
+        this.add(EEntities.SCORPION.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(EEItems.SCORPION_TAIL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F))))
+                        .when(LootItemKilledByPlayerCondition.killedByPlayer())));
     }
 
     @Override
